@@ -414,6 +414,13 @@ def test_http_sink_posts_json_with_token(monkeypatch):
     assert body == {"temperature": 20.0, "timestamp": iso(5.0),
                     "device": "test-pi", "version": VERSION}
 
+    # metric = one time series: {"time", "value"}; no reading, no POST.
+    HTTPSink({"url": "https://example.com/ingest", "metric": "temperature"}).publish(snap(6.0))
+    assert json.loads(seen["request"].data.decode()) == {"time": iso(6.0), "value": 20.0}
+    seen.clear()
+    HTTPSink({"url": "https://example.com/ingest", "metric": "humidity"}).publish(snap(7.0))
+    assert not seen
+
 
 def test_mqtt_payload_carries_metadata(fake_mqtt):
     sink = MQTTSink({"host": "broker.local"}, SinkContext())
