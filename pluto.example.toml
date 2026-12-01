@@ -139,6 +139,8 @@ enabled = false   # POST each snapshot as JSON
 url = ""          # required when enabled, e.g. "https://example.com/ingest"
 token = ""        # optional; sent as "Authorization: Bearer <token>"
 timeout = 10.0    # seconds per request
+metric = ""       # when set (e.g. "temperature"), POST only that metric
+                  # as {"time": <UTC ISO 8601>, "value": <number>}
 
 
 # ── Buffering ───────────────────────────────────────────────────────

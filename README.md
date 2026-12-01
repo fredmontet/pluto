@@ -283,6 +283,10 @@ timeout = 10.0
 POSTs the same JSON document MQTT publishes (plus a `device` field) to
 the URL on every refresh.
 
+Set `metric = "temperature"` (any metric name) to POST only that metric
+as `{"time": "<UTC ISO 8601>", "value": <number>}` instead, for
+endpoints that ingest a single time series.
+
 ### Offline buffering
 
 The network sinks (`mqtt`, `http`) sit behind a persistent

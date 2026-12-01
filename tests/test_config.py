@@ -281,7 +281,8 @@ def test_example_config_is_valid_and_matches_defaults():
         "sqlite": config.SinkConfig(False, {
             "path": "pluto-readings.db", "max_rows": 100000}),
         "csv": config.SinkConfig(False, {"dir": "csv"}),
-        "http": config.SinkConfig(False, {"url": "", "token": "", "timeout": 10.0}),
+        "http": config.SinkConfig(False, {
+            "url": "", "token": "", "timeout": 10.0, "metric": ""}),
     }
     # The loaders accept every declared name (off-Pi the hardware probes
     # fail and all sinks are disabled, so nothing actually loads).
